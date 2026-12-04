@@ -29,18 +29,11 @@
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <meta name="csrf-token" content="<?= htmlspecialchars(\Nomen\Src\Csrf::getToken()) ?>">
     <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
-        // 阻止主题切换闪烁：在 CSS 加载前就设置好主题
+        // 阻止主题切换闪烁：在 CSS 加载前就设置好主题；没有偏好时默认浅色，背景画面默认关
         (function(){
-            var t = localStorage.getItem('theme');
-            if (t) {
-                document.documentElement.setAttribute('data-theme', t);
-            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-                document.documentElement.setAttribute('data-theme', 'light');
-            }
-            var sky = localStorage.getItem('sky');
-            if (sky) {
-                document.documentElement.setAttribute('data-sky', sky);
-            }
+            var root = document.documentElement;
+            root.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
+            root.setAttribute('data-sky', localStorage.getItem('sky') || 'off');
         })();
     </script>
     <?= \Nomen\Src\Hooks::filter('layout.head', '', 'default') ?>

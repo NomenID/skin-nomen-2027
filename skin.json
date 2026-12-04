@@ -1,7 +1,7 @@
 {
-    "name": "Nomen 2026",
-    "version": "1.1.1",
-    "description": "Default skin: universal home page, starfield background, card-style auth pages",
+    "name": "Nomen 2027",
+    "version": "2027.0.0-beta",
+    "description": "Light-first skin: plain surfaces, sticky header, no background scene by default",
     "license": "Apache-2.0",
     "author": ["Yunyun (Wang Yaoze)"]
 }

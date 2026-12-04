@@ -33,12 +33,7 @@ $brand = \Nomen\Src\Brand::all();
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
         (function(){
-            var t = localStorage.getItem('theme');
-            if (t) {
-                document.documentElement.setAttribute('data-theme', t);
-            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-                document.documentElement.setAttribute('data-theme', 'light');
-            }
+            document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
         })();
     </script>
     <script src="<?= \Nomen\Src\I18n::catalogUrl() ?>"></script>
