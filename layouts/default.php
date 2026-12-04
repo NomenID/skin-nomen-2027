@@ -108,7 +108,7 @@
                 <?php endif; ?>
                 <?php if (\Nomen\Src\I18n::switchingAllowed()): require \Nomen\Src\Skins::template('_lang_picker'); endif; ?>
                 <details class="n-menu">
-                    <summary class="theme-toggle" title="<?= t('Appearance') ?>" aria-label="<?= t('Appearance') ?>">
+                    <summary class="theme-toggle" title="<?= t('Appearance') ?>" aria-label="<?= t('Toggle light / dark theme') ?>">
                         <span class="icon icon-sun"></span>
                         <span class="icon icon-moon"></span>
                     </summary>
