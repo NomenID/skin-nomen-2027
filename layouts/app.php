@@ -61,5 +61,6 @@ $self = basename(dirname(__DIR__));
         <script src="<?= htmlspecialchars($src) ?>"></script>
     <?php endforeach; ?>
     <?= \Nomen\Src\Hooks::filter('layout.body.end', '', 'app') ?>
+    <?php require __DIR__ . '/../partials/newyear.php'; ?>
 </body>
 </html>

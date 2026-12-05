@@ -1,0 +1,230 @@
+/*
+ * Copyright (c) 2025-2026 Yunyun (Wang Yaoze)
+ * Licensed under the Apache License, Version 2.0.
+ * See the LICENSE file in the repository root for the full text.
+ * Source: https://github.com/NomenID/skin-nomen-2027
+ * Project: https://nomenid.org/
+ */
+
+.ny {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #05070d;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.ny--in {
+    opacity: 1;
+}
+
+.ny--out {
+    opacity: 0;
+}
+
+html.ny-open,
+html.ny-open body {
+    overflow: hidden;
+}
+
+.ny__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ny::before {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    background:
+        radial-gradient(circle at 50% 44%, rgba(122, 162, 247, 0.2), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(242, 208, 138, 0.11), transparent 48%),
+        radial-gradient(circle at 82% 18%, rgba(140, 227, 195, 0.09), transparent 44%);
+    animation: ny-breathe 9s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.ny::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 32%, rgba(3, 5, 10, 0.6) 100%);
+    pointer-events: none;
+}
+
+.ny__content {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    text-align: center;
+    color: #f3f6ff;
+    user-select: none;
+}
+
+.ny__content::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: min(86vw, 980px);
+    height: min(46vw, 520px);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(122, 162, 247, 0.18), rgba(122, 162, 247, 0.04) 48%, transparent 72%);
+    filter: blur(18px);
+    pointer-events: none;
+}
+
+.ny__year {
+    display: flex;
+    justify-content: center;
+    gap: clamp(2px, 0.6vw, 10px);
+    font-size: clamp(4.6rem, 18vw, 11rem);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.ny__year span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+    background: linear-gradient(180deg, #ffffff 0%, #d8e4ff 40%, #7aa2f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: blur(10px) drop-shadow(0 0 34px rgba(122, 162, 247, 0.35));
+    animation: ny-digit 0.95s cubic-bezier(0.22, 0.8, 0.2, 1) forwards;
+}
+
+.ny__year span:nth-child(1) {
+    animation-delay: 0.12s;
+}
+
+.ny__year span:nth-child(2) {
+    animation-delay: 0.24s;
+}
+
+.ny__year span:nth-child(3) {
+    animation-delay: 0.36s;
+}
+
+.ny__year span:nth-child(4) {
+    animation-delay: 0.48s;
+}
+
+.ny__line {
+    width: min(230px, 42vw);
+    height: 1px;
+    margin: 26px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(122, 162, 247, 0.9), transparent);
+    opacity: 0;
+    animation: ny-line 1.1s ease 0.7s forwards;
+}
+
+.ny__greeting {
+    margin: 18px 0 0;
+    font-size: clamp(0.82rem, 2.3vw, 1.05rem);
+    letter-spacing: 0.22em;
+    color: rgba(226, 235, 255, 0.72);
+    opacity: 0;
+    animation: ny-fade 1.2s ease 0.95s forwards;
+}
+
+.ny__skip {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top, 18px));
+    right: max(18px, env(safe-area-inset-right, 18px));
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.78);
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ny__skip:hover,
+.ny__skip:focus-visible {
+    border-color: rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    outline: none;
+}
+
+@keyframes ny-digit {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0) drop-shadow(0 0 34px rgba(122, 162, 247, 0.35));
+    }
+}
+
+@keyframes ny-line {
+    from {
+        opacity: 0;
+        transform: scaleX(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes ny-fade {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ny-breathe {
+    0%,
+    100% {
+        opacity: 0.75;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@media (max-width: 600px) {
+    .ny__year {
+        font-size: clamp(4rem, 24vw, 7rem);
+    }
+
+    .ny__greeting {
+        letter-spacing: 0.14em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ny::before {
+        animation: none;
+    }
+
+    .ny__year span,
+    .ny__line,
+    .ny__greeting {
+        animation-duration: 0.01s;
+        animation-delay: 0s;
+    }
+}

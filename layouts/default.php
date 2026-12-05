@@ -175,6 +175,7 @@
         <script src="<?= htmlspecialchars($extraJs) ?>"></script>
     <?php endif; ?>
     <?= \Nomen\Src\Hooks::filter('layout.body.end', '', 'default') ?>
+    <?php require __DIR__ . '/../partials/newyear.php'; ?>
     <?= \Nomen\Src\Csrf::field() ?>
 </body>
 </html>
