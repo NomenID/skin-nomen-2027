@@ -2047,6 +2047,32 @@ html[data-sky="on"][data-theme="light"] .site-sky {
     border-top: 1px solid var(--color-border-subtle);
 }
 
+.mobile-lang-search {
+    padding: 10px 20px 8px;
+}
+
+.mobile-lang-search input {
+    width: 100%;
+    height: 34px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+}
+
+.mobile-lang-search input::placeholder {
+    color: var(--color-text-subtle);
+}
+
+.mobile-lang-search input:focus {
+    outline: none;
+    border-bottom-color: var(--color-primary);
+}
+
 .mobile-lang-option {
     display: flex;
     align-items: center;
@@ -2080,4 +2106,11 @@ html[data-sky="on"][data-theme="light"] .site-sky {
     color: var(--color-text-subtle);
     font-size: 12px;
     font-weight: 400;
+}
+
+.mobile-lang-empty {
+    margin: 0;
+    padding: 12px 48px;
+    color: var(--color-text-muted);
+    font-size: 13px;
 }
