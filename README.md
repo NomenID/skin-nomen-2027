@@ -2,6 +2,8 @@
 
 Nomen 的第二套官方皮肤。浅色优先、素面、粘性顶栏，默认带一层很淡的星野，可以在外观菜单里关掉。
 
+项目页：<https://nomenid.org/w/skin-nomen-2027>
+
 ## Install
 
 Download the zip from [Releases](https://github.com/NomenID/skin-nomen-2027/releases) and unzip it inside
