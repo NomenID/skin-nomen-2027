@@ -33,7 +33,7 @@ $self = basename(dirname(__DIR__));
     <?php endforeach; ?>
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
-        // 没有偏好时跟随系统；背景画面默认跟深浅色走
+        // 没有偏好时跟随系统；背景画面默认开启
         (function(){
             var root = document.documentElement;
             var saved = localStorage.getItem('theme');
@@ -42,7 +42,10 @@ $self = basename(dirname(__DIR__));
                 : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             root.setAttribute('data-theme', theme);
             var sky = localStorage.getItem('sky');
-            if (sky !== 'on' && sky !== 'off') sky = theme === 'dark' ? 'on' : 'off';
+            if (sky !== 'on' && sky !== 'off') {
+                sky = 'on';
+                try { localStorage.setItem('sky', 'on'); } catch (e) {}
+            }
             root.setAttribute('data-sky', sky);
         })();
     </script>

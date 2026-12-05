@@ -20,17 +20,15 @@
         return pref;
     }
 
-    function applySkyDefault(theme) {
+    function applySkyDefault() {
         var sky = localStorage.getItem('sky');
         if (sky !== 'on' && sky !== 'off') {
-            document.documentElement.setAttribute('data-sky', theme === 'dark' ? 'on' : 'off');
+            document.documentElement.setAttribute('data-sky', 'on');
         }
     }
 
     function skyOff() {
-        var root = document.documentElement;
-        var sky = root.getAttribute('data-sky');
-        return sky === 'off' || (!sky && root.getAttribute('data-theme') === 'light');
+        return document.documentElement.getAttribute('data-sky') === 'off';
     }
 
     function sync() {
@@ -55,7 +53,7 @@
         }
         var theme = effective(preference());
         document.documentElement.setAttribute('data-theme', theme);
-        applySkyDefault(theme);
+        applySkyDefault();
         sync();
     }
 
@@ -71,7 +69,7 @@
             if (preference() !== 'system') return;
             var theme = effective('system');
             document.documentElement.setAttribute('data-theme', theme);
-            applySkyDefault(theme);
+            applySkyDefault();
             sync();
         };
         if (scheme.addEventListener) scheme.addEventListener('change', onSchemeChange);

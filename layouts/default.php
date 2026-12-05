@@ -31,7 +31,7 @@
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <meta name="csrf-token" content="<?= htmlspecialchars(\Nomen\Src\Csrf::getToken()) ?>">
     <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
-        // 阻止主题切换闪烁：没有偏好时跟随系统；背景画面默认跟深浅色走
+        // 阻止主题切换闪烁：没有偏好时跟随系统；背景画面默认开启
         (function(){
             var root = document.documentElement;
             var saved = localStorage.getItem('theme');
@@ -40,7 +40,7 @@
                 : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             root.setAttribute('data-theme', theme);
             var sky = localStorage.getItem('sky');
-            if (sky !== 'on' && sky !== 'off') sky = theme === 'dark' ? 'on' : 'off';
+            if (sky !== 'on' && sky !== 'off') sky = 'on';
             root.setAttribute('data-sky', sky);
         })();
     </script>
