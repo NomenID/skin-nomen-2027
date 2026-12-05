@@ -24,7 +24,9 @@ sites that want to update the skin without replacing core.
 
 Version numbers follow `year.number`, like `2027.0`.
 
-- The current release is `2027.0-beta1`: a development release, enabled by default, but not the default skin.
+- `2027.0-beta1` was the first preview, shipped with Nomen 1.14.2.
+- The current release is `2027.0-beta2`: it carries its own styles, follows the system theme and fixes the
+  mobile layout. It ships with Nomen 1.14.3.
 - The first stable release will be `2027.1`.
 - There will be no long `2027.0.x` line; fixes accumulate into the next number or a beta suffix.
 
