@@ -6,6 +6,7 @@
  * Project: https://nomenid.org/
  */ ?>
 <?php $brand = \Nomen\Src\Brand::all(); ?>
+<?php $self = basename(dirname(__DIR__)); ?>
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars(\Nomen\Src\I18n::code()) ?>" dir="<?= \Nomen\Src\I18n::dir() ?>">
 <head>
@@ -15,7 +16,7 @@
     <title><?php $t = $title ?? $brand['name']; echo htmlspecialchars($t === $brand['name'] ? $t : "$t - " . $brand['name']); ?></title>
     <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
     <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=856e92e6') ?>
-    <?= \Nomen\Src\Loading::styleTag('/css/ui-2027.css?v=2dea334c') ?>
+    <?= \Nomen\Src\Loading::styleTag(\Nomen\Src\Skins::assetUrl($self, 'ui-2027.css')) ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
         <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
     <?php endif; ?>
@@ -30,11 +31,17 @@
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <meta name="csrf-token" content="<?= htmlspecialchars(\Nomen\Src\Csrf::getToken()) ?>">
     <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
-        // 阻止主题切换闪烁：在 CSS 加载前就设置好主题；没有偏好时默认浅色，背景画面默认关
+        // 阻止主题切换闪烁：没有偏好时跟随系统；背景画面默认跟深浅色走
         (function(){
             var root = document.documentElement;
-            root.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
-            root.setAttribute('data-sky', localStorage.getItem('sky') || 'off');
+            var saved = localStorage.getItem('theme');
+            var theme = saved === 'light' || saved === 'dark'
+                ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            root.setAttribute('data-theme', theme);
+            var sky = localStorage.getItem('sky');
+            if (sky !== 'on' && sky !== 'off') sky = theme === 'dark' ? 'on' : 'off';
+            root.setAttribute('data-sky', sky);
         })();
     </script>
     <?= \Nomen\Src\Hooks::filter('layout.head', '', 'default') ?>
@@ -59,6 +66,8 @@
             $navUserId = $navUserId ? (int)$navUserId : null;
             $navItems = \Nomen\Src\Nav::items($navUserId);
             $navAvatar = $navUserId ? \Nomen\Controllers\DashboardController::avatarUrlForUser($navUserId) : null;
+            $navName = $navUserId ? (string)\Nomen\Src\Session::get('username', '') : '';
+            $navInitial = $navName !== '' ? mb_strtoupper(mb_substr($navName, 0, 1)) : '?';
             $notifUnread = $navUserId ? \Nomen\Src\NotificationHelper::unreadCount($navUserId) : 0;
             $notifLatest = $notifUnread > 0 ? \Nomen\Src\NotificationHelper::latestUnread($navUserId) : null;
             $mainItems = [];
@@ -91,8 +100,8 @@
                     <?php endif; ?>
                     <details class="n-menu">
                         <summary class="n-menu__trigger--user">
-                            <?php if ($navAvatar): ?><img src="<?= htmlspecialchars($navAvatar) ?>" alt="" class="nav-avatar"><?php endif; ?>
-                            <span class="n-menu__name"><?= htmlspecialchars((string)\Nomen\Src\Session::get('username', '')) ?></span>
+                            <?php if ($navAvatar): ?><img src="<?= htmlspecialchars($navAvatar) ?>" alt="" class="nav-avatar"><?php else: ?><span class="nav-avatar nav-avatar--initial" aria-hidden="true"><?= htmlspecialchars($navInitial) ?></span><?php endif; ?>
+                            <span class="n-menu__name"><?= htmlspecialchars($navName) ?></span>
                             <svg class="lang-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="n-menu__panel">
@@ -108,7 +117,7 @@
                     <a href="/register" class="btn btn-primary btn-sm"><?= t('Sign up') ?></a>
                 <?php endif; ?>
                 <?php if (\Nomen\Src\I18n::switchingAllowed()): require \Nomen\Src\Skins::template('_lang_picker'); endif; ?>
-                <details class="n-menu">
+                <details class="n-menu n-menu--theme">
                     <summary class="theme-toggle" title="<?= t('Appearance') ?>" aria-label="<?= t('Toggle light / dark theme') ?>">
                         <span class="icon icon-sun"></span>
                         <span class="icon icon-moon"></span>
@@ -116,6 +125,7 @@
                     <div class="n-menu__panel">
                         <p class="n-menu__label"><?= t('Theme') ?></p>
                         <div class="n-segmented" role="group" aria-label="<?= t('Theme') ?>">
+                            <button type="button" class="n-segmented__btn" data-theme-value="system"><span class="icon icon-monitor" aria-hidden="true"></span><?= t('System') ?></button>
                             <button type="button" class="n-segmented__btn" data-theme-value="light"><span class="icon icon-sun" aria-hidden="true"></span><?= t('Light') ?></button>
                             <button type="button" class="n-segmented__btn" data-theme-value="dark"><span class="icon icon-moon" aria-hidden="true"></span><?= t('Dark') ?></button>
                         </div>
@@ -157,7 +167,7 @@
 
     <script src="<?= \Nomen\Src\I18n::catalogUrl() ?>"></script>
     <script src="/js/app.js?v=a626a655"></script>
-    <script src="/js/ui-2027.js?v=5af59592"></script>
+    <script src="<?= htmlspecialchars(\Nomen\Src\Skins::assetUrl($self, 'ui-2027.js')) ?>"></script>
     <?php foreach (\Nomen\Src\Plugins::scripts() as $src): ?>
         <script src="<?= htmlspecialchars($src) ?>"></script>
     <?php endforeach; ?>

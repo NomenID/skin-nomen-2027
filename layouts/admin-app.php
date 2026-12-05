@@ -14,6 +14,7 @@
  * @var string $content admin-shell 渲染出的挂载点
  */
 $brand = \Nomen\Src\Brand::all();
+$self = basename(dirname(__DIR__));
 ?><!DOCTYPE html>
 <html lang="<?= htmlspecialchars(\Nomen\Src\I18n::code()) ?>" dir="<?= \Nomen\Src\I18n::dir() ?>">
 <head>
@@ -23,7 +24,7 @@ $brand = \Nomen\Src\Brand::all();
     <title><?= htmlspecialchars($brand['name']) ?> <?= htmlspecialchars(\Nomen\Src\I18n::t('Admin')) ?></title>
     <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
     <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=856e92e6') ?>
-    <?= \Nomen\Src\Loading::styleTag('/css/ui-2027.css?v=2dea334c') ?>
+    <?= \Nomen\Src\Loading::styleTag(\Nomen\Src\Skins::assetUrl($self, 'ui-2027.css')) ?>
     <?= \Nomen\Src\Loading::styleTag('/css/admin.css?v=5a0e418c') ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
         <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
@@ -34,7 +35,11 @@ $brand = \Nomen\Src\Brand::all();
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
         (function(){
-            document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
+            var saved = localStorage.getItem('theme');
+            var theme = saved === 'light' || saved === 'dark'
+                ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
     <script src="<?= \Nomen\Src\I18n::catalogUrl() ?>"></script>

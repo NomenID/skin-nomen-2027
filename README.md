@@ -2,29 +2,36 @@
 
 Nomen 的第二套官方皮肤。浅色优先、素面、粘性顶栏，默认不带背景画面；星野在深色下仍可在外观菜单里打开。
 
-## 安装
+## Install
 
-clone 到站点的 `skins/nomen-2027/`：
+Download the zip from [Releases](https://github.com/NomenID/skin-nomen-2027/releases) and unzip it inside
+your site's `skins/` directory. The result should look like this:
 
 ```
-git clone https://github.com/NomenID/skin-nomen-2027.git skins/nomen-2027
+skins/nomen-2027/skin.json
+skins/nomen-2027/layouts/
+skins/nomen-2027/assets/
 ```
 
-然后在 `config/skins.php` 的 `enabled` 列表里带上 `nomen-2027`。新装的站默认已带，
-是否设为默认皮肤看 `config/skins.php` 的 `default`（或环境变量 `DEFAULT_SKIN`）。
+Then add `nomen-2027` to `enabled` in `config/skins.php`. To make it the site default for guests, set
+`'default' => 'nomen-2027'` (or `DEFAULT_SKIN=nomen-2027`). Signed-in users can pick it under
+Settings → Preferences → Appearance.
 
-## 版本
+Requires Nomen 1.14.3 or newer. The skin is also bundled with the core package; installing the zip is for
+sites that want to update the skin without replacing core.
 
-版本号按「年份.序号」命名，只有浮点一样的两个数字，比如 `2027.0`。
+## Version
 
-- 现在随核心包分发的是 `2027.0-beta1`：开发版，默认启用，但不是默认皮肤。
-- 第一个正式版直接叫 `2027.1`。
-- 不会有一长串 `2027.0.x`；小的修正累积到下一个序号，或者跟在 beta 序号后面。
+Version numbers follow `year.number`, like `2027.0`.
+
+- The current release is `2027.0-beta1`: a development release, enabled by default, but not the default skin.
+- The first stable release will be `2027.1`.
+- There will be no long `2027.0.x` line; fixes accumulate into the next number or a beta suffix.
 
 ## 和 2026 的区别
 
-- 没有主题偏好时默认浅色（2026 跟随系统）。
-- 默认关掉背景画面；开着也不抢内容。
+- 没有主题偏好时跟随系统；也可以固定亮色或暗色。偏好只存在浏览器里，不写数据库。
+- 默认背景画面跟深浅色走；开着也不抢内容。
 - 顶栏、用户菜单、外观菜单是新结构。
 
 2026 停留在 1.x，只做兼容性维护，不再加新东西。

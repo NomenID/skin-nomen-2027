@@ -14,6 +14,7 @@
  * @var string $content  app-shell 渲染出的挂载点
  */
 $brand = \Nomen\Src\Brand::all();
+$self = basename(dirname(__DIR__));
 ?><!DOCTYPE html>
 <html lang="<?= htmlspecialchars(\Nomen\Src\I18n::code()) ?>" dir="<?= \Nomen\Src\I18n::dir() ?>">
 <head>
@@ -23,7 +24,7 @@ $brand = \Nomen\Src\Brand::all();
     <title><?php $t = $title ?? $brand['name']; echo htmlspecialchars($t === $brand['name'] ? $t : "$t - " . $brand['name']); ?></title>
     <?= \Nomen\Src\Loading::styleTag('/css/style.css?v=83122aef') ?>
     <?= \Nomen\Src\Loading::styleTag('/css/ui.css?v=856e92e6') ?>
-    <?= \Nomen\Src\Loading::styleTag('/css/ui-2027.css?v=2dea334c') ?>
+    <?= \Nomen\Src\Loading::styleTag(\Nomen\Src\Skins::assetUrl($self, 'ui-2027.css')) ?>
     <?php if (\Nomen\Src\I18n::isRtl()): ?>
         <?= \Nomen\Src\Loading::styleTag('/css/rtl.css?v=95eebc68') ?>
     <?php endif; ?>
@@ -32,11 +33,17 @@ $brand = \Nomen\Src\Brand::all();
     <?php endforeach; ?>
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
-        // 没有主题偏好时默认浅色；背景画面默认关
+        // 没有偏好时跟随系统；背景画面默认跟深浅色走
         (function(){
             var root = document.documentElement;
-            root.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
-            root.setAttribute('data-sky', localStorage.getItem('sky') || 'off');
+            var saved = localStorage.getItem('theme');
+            var theme = saved === 'light' || saved === 'dark'
+                ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            root.setAttribute('data-theme', theme);
+            var sky = localStorage.getItem('sky');
+            if (sky !== 'on' && sky !== 'off') sky = theme === 'dark' ? 'on' : 'off';
+            root.setAttribute('data-sky', sky);
         })();
     </script>
     <?= \Nomen\Src\Hooks::filter('layout.head', '', 'app') ?>
