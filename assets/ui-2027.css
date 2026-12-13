@@ -1283,7 +1283,7 @@ body.is-header-stuck .header-title,
     align-items: center;
     justify-content: center;
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: var(--color-primary-hover);
     font-size: 11px;
     font-weight: 700;
     line-height: 1;
@@ -1669,9 +1669,9 @@ html:not([data-theme="light"]) .header-tools .theme-toggle .icon-sun {
     justify-content: center;
     flex: 1;
     gap: 6px;
-    min-height: 28px;
+    min-height: 32px;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     background: none;
     color: var(--color-text);
     font-family: var(--font);
@@ -1683,6 +1683,16 @@ html:not([data-theme="light"]) .header-tools .theme-toggle .icon-sun {
 .n-segmented__btn.active {
     background: var(--color-bg);
     box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .btn-primary {
+    background: var(--color-primary-active);
+    border-color: var(--color-primary-active);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+    background: color-mix(in srgb, var(--color-primary-active) 72%, var(--color-primary));
+    border-color: color-mix(in srgb, var(--color-primary-active) 72%, var(--color-primary));
 }
 
 .n-switch-row {
