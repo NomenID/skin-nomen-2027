@@ -30,20 +30,8 @@
     <?php endforeach; ?>
     <link rel="icon" href="<?= htmlspecialchars($brand['logo']) ?>">
     <meta name="csrf-token" content="<?= htmlspecialchars(\Nomen\Src\Csrf::getToken()) ?>">
-    <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">
-        // 阻止主题切换闪烁：没有偏好时跟随系统；背景画面默认开启
-        (function(){
-            var root = document.documentElement;
-            var saved = localStorage.getItem('theme');
-            var theme = saved === 'light' || saved === 'dark'
-                ? saved
-                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            root.setAttribute('data-theme', theme);
-            var sky = localStorage.getItem('sky');
-            if (sky !== 'on' && sky !== 'off') sky = 'on';
-            root.setAttribute('data-sky', sky);
-        })();
-    </script>
+    <?php // 首屏前定好主题和星空，免得 CSS 应用后闪一下。必须内联，不能放进延迟加载的包里 ?>
+    <script nonce="<?= \Nomen\Src\Csp::nonce() ?>">(function(){var d=document.documentElement,s=localStorage.getItem('theme');d.setAttribute('data-theme',s==='light'||s==='dark'?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));var k=localStorage.getItem('sky');if(k!=='on'&&k!=='off')k='on';d.setAttribute('data-sky',k)})();</script>
     <?= \Nomen\Src\Hooks::filter('layout.head', '', 'default') ?>
 </head>
 <body class="nomen-lazy-sky">
