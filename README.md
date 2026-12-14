@@ -30,6 +30,7 @@ Version numbers follow `year.number`, like `2027.0`.
 - `2027.0-beta2` gave the skin its own styles, followed the system theme and fixed the mobile layout.
 - `2027.0-beta3` added the New Year easter egg, shipped with Nomen 1.15.0.
 - `2027.1` is the first stable release: the New Year animation is redrawn and ships with Nomen 1.20.0.
+- `2027.2` updates the core CSS cache versions and ships with Nomen 1.20.1.
 - There will be no long `2027.0.x` line; fixes accumulate into the next number or a beta suffix.
 
 ## 和 2026 的区别
@@ -38,7 +39,7 @@ Version numbers follow `year.number`, like `2027.0`.
 - 默认开启星野；可以在外观菜单里关掉，开着也不抢内容。
 - 顶栏、用户菜单、外观菜单是新结构。
 
-2026 停留在 1.x，只做兼容性维护，不再加新东西。
+2026 只做兼容性维护，不再加新东西。
 
 ## 许可
 
