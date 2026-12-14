@@ -59,7 +59,7 @@ $config = [
     'skipLabel'   => t('Close'),
     'storageKey'  => 'nomen.newyear.' . $newYear,
     'cookieName'  => $cookie,
-    'duration'    => 9500,
+    'duration'    => 6400,
     'windowStart' => $start,
     'windowEnd'   => $end,
 ];
