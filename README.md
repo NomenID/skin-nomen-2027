@@ -31,6 +31,7 @@ Version numbers follow `year.number`, like `2027.0`.
 - `2027.0-beta3` added the New Year easter egg, shipped with Nomen 1.15.0.
 - `2027.1` is the first stable release: the New Year animation is redrawn and ships with Nomen 1.20.0.
 - `2027.2` updates the core CSS cache versions and ships with Nomen 1.20.1.
+- `2027.3` ships with the Nomen 1.21.0 QuickBuild; no functional skin changes.
 - There will be no long `2027.0.x` line; fixes accumulate into the next number or a beta suffix.
 
 ## 和 2026 的区别
