@@ -10,19 +10,19 @@
 $now = time();
 $utcYear = (int)gmdate('Y', $now);
 $newYear = (int)gmdate('n', $now) === 12 ? $utcYear + 1 : $utcYear;
-$start = (int)gmmktime(0, 0, 0, 12, 31, $newYear - 1);
-$end = (int)gmmktime(0, 0, 0, 1, 4, $newYear);
+$start = (int)gmmktime(0, 0, 0, 1, 1, $newYear);
+$end = (int)gmmktime(0, 0, 0, 1, 6, $newYear);
 
 $window = \Nomen\Src\Hooks::filter('newyear.window', ['start' => $start, 'end' => $end], $newYear);
 $start = (int)($window['start'] ?? $start);
 $end = (int)($window['end'] ?? $end);
 
 $loggedIn = (bool)\Nomen\Src\Session::get('user_id');
-$cookie = 'nomen_newyear';
+$cookie = 'Nomen2027NewYear';
 $seen = (string)($_COOKIE[$cookie] ?? '');
 
 // 动画看完后页面脚本带着这个头发一次同样的请求回来，日志只写一次
-if ($loggedIn && $seen === (string)$newYear && (string)($_SERVER['HTTP_X_NOMEN_NEWYEAR'] ?? '') === '1') {
+if ($loggedIn && $seen !== '' && (string)($_SERVER['HTTP_X_NOMEN_NEWYEAR'] ?? '') === '1') {
     $userId = (int)\Nomen\Src\Session::get('user_id');
     $key = 'newyear:seen:' . $userId . ':' . $newYear;
     if (\Nomen\Src\Cache::get($key) === null) {
@@ -36,16 +36,9 @@ if ($loggedIn && $seen === (string)$newYear && (string)($_SERVER['HTTP_X_NOMEN_N
             'summary'     => 'Saw the New Year animation',
         ]);
     }
-
-    setcookie($cookie, '', [
-        'expires'  => time() - 3600,
-        'path'     => '/',
-        'samesite' => 'Lax',
-        'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-    ]);
 }
 
-if ($seen === (string)$newYear) {
+if ($seen !== '') {
     return;
 }
 
@@ -57,7 +50,7 @@ $config = [
     'year'        => $newYear,
     'label'       => t('Happy New Year'),
     'skipLabel'   => t('Close'),
-    'storageKey'  => 'nomen.newyear.' . $newYear,
+    'storageKey'  => 'Nomen2027NewYear',
     'cookieName'  => $cookie,
     'duration'    => 6400,
     'windowStart' => $start,

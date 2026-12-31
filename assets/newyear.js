@@ -35,8 +35,8 @@
         return;
     }
 
-    var cookieName = cfg.cookieName || 'nomen_newyear';
-    var storageKey = cfg.storageKey || ('nomen.newyear.' + year);
+    var cookieName = cfg.cookieName || 'Nomen2027NewYear';
+    var storageKey = cfg.storageKey || 'Nomen2027NewYear';
 
     if (seen()) {
         return;
@@ -119,7 +119,7 @@
 
     function seen() {
         try {
-            if (window.localStorage && localStorage.getItem(storageKey) === '1') {
+            if (window.localStorage && localStorage.getItem(storageKey)) {
                 return true;
             }
         } catch (e) {
@@ -127,7 +127,8 @@
 
         var cookies = (document.cookie || '').split(';');
         for (var i = 0; i < cookies.length; i++) {
-            if (cookies[i].trim() === cookieName + '=' + year) {
+            var entry = cookies[i].trim();
+            if (entry.indexOf(cookieName + '=') === 0 && entry.length > cookieName.length + 1) {
                 return true;
             }
         }
@@ -136,13 +137,15 @@
     }
 
     function markSeen() {
+        var stamp = String(Date.now());
+
         try {
-            localStorage.setItem(storageKey, '1');
+            localStorage.setItem(storageKey, stamp);
         } catch (e) {
         }
 
         var secure = location.protocol === 'https:' ? ';Secure' : '';
-        document.cookie = cookieName + '=' + year + ';path=/;max-age=31536000;SameSite=Lax' + secure;
+        document.cookie = cookieName + '=' + stamp + ';path=/;max-age=63072000;SameSite=Lax' + secure;
     }
 
     function report() {
@@ -179,8 +182,8 @@
             overlay.classList.add('ny--out');
         }
 
-        markSeen();
         if (completed) {
+            markSeen();
             report();
         }
 
@@ -726,17 +729,17 @@
         }
 
         for (var j = 0; j < strokes.length; j++) {
-            var start = TIMING[j].start;
-            var stop = start + TIMING[j].draw;
-            if (!strokes[j].rippled && elapsed >= start) {
+            var from = TIMING[j].start;
+            var to = from + TIMING[j].draw;
+            if (!strokes[j].rippled && elapsed >= from) {
                 strokes[j].rippled = true;
                 var begin = pointAt(strokes[j], 0);
                 spawnRipple(begin.x, begin.y, 0.24);
             }
-            if (j < strokes.length - 1 && !strokes[j].ended && elapsed >= stop) {
+            if (j < strokes.length - 1 && !strokes[j].ended && elapsed >= to) {
                 strokes[j].ended = true;
-                var finish = pointAt(strokes[j], 1);
-                spawnRipple(finish.x, finish.y, 0.2);
+                var tail = pointAt(strokes[j], 1);
+                spawnRipple(tail.x, tail.y, 0.2);
             }
         }
 
