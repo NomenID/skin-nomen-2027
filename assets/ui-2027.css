@@ -1,4 +1,12 @@
 /*
+ * Copyright (c) 2025-2026 Yunyun (Wang Yaoze)
+ * Licensed under the Apache License, Version 2.0.
+ * See the LICENSE file in the repository root for the full text.
+ * Source: https://github.com/NomenID/skin-nomen-2027
+ * Project: https://nomenid.org/
+ */
+
+/*
  * Nomen 2027 皮肤的设计层：由 nomen-2027 的布局在 ui.css 之后加载。
  * 2026 不加载这个文件，观感保持原样。
  */
@@ -79,14 +87,6 @@
     --glass-bg: var(--color-bg);
     --glass-border: var(--color-border);
 }
-
-/*
- * Copyright (c) 2025-2026 Yunyun (Wang Yaoze)
- * Licensed under the GNU General Public License, version 3 only.
- * Attribution requests are in the NOTICE file.
- * Source: https://github.com/NomenID/Nomen
- * Project: https://nomenid.org/
- */
 
 /* ============================================================
    Nomen 设计系统层

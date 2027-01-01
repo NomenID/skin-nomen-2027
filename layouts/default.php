@@ -2,7 +2,7 @@
  * Copyright (c) 2025-2026 Yunyun (Wang Yaoze)
  * Licensed under the Apache License, Version 2.0.
  * See the LICENSE file in this repository for the full text.
- * Source: https://github.com/NomenID/skin-nomen-2026
+ * Source: https://github.com/NomenID/skin-nomen-2027
  * Project: https://nomenid.org/
  */ ?>
 <?php $brand = \Nomen\Src\Brand::all(); ?>
