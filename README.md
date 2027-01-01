@@ -32,10 +32,10 @@ Version numbers follow `year.number`, like `2027.0`.
 - `2027.1` is the first stable release: the New Year animation is redrawn and ships with Nomen 1.20.0.
 - `2027.2` updates the core CSS cache versions and ships with Nomen 1.20.1.
 - `2027.3` ships with the Nomen 1.21.0 QuickBuild; no functional skin changes.
-- `2027.5` remembers the New Year animation on its first frame, so closing or refreshing early does not
-  replay it; the display window is 1 January 00:00 to 2 January 00:00 UTC.
 - `2027.4` fixes the New Year animation stopping on its last frame, and only remembers it after the whole
-  animation has played; the window is 1 January 00:00 to 6 January 00:00 UTC.
+  animation has played; its display window was 1 January 00:00 to 6 January 00:00 UTC.
+- `2027.5` remembers the New Year animation on its first frame, so closing or refreshing early does not
+  replay it; it narrows the display window to 1 January 00:00 to 2 January 00:00 UTC.
 - There will be no long `2027.0.x` line; fixes accumulate into the next number or a beta suffix.
 
 ## 和 2026 的区别
