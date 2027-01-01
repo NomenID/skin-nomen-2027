@@ -91,6 +91,7 @@
     var ctx = null;
     var raf = 0;
     var finished = false;
+    var marked = false;
     var startedAt = 0;
     var lastFrame = 0;
     var width = 0;
@@ -169,6 +170,15 @@
         }
     }
 
+    function markSeenOnce() {
+        if (marked) {
+            return;
+        }
+        marked = true;
+        markSeen();
+        report();
+    }
+
     function finish(completed) {
         if (finished) {
             return;
@@ -180,11 +190,6 @@
         if (overlay) {
             overlay.classList.remove('ny--in');
             overlay.classList.add('ny--out');
-        }
-
-        if (completed) {
-            markSeen();
-            report();
         }
 
         document.dispatchEvent(new CustomEvent('nomen:newyear:done', {
@@ -780,6 +785,8 @@
             lastFrame = time;
         }
 
+        markSeenOnce();
+
         var elapsed = time - startedAt;
         var dt = Math.min(50, time - lastFrame) / 1000;
         lastFrame = time;
@@ -812,6 +819,7 @@
         window.addEventListener('resize', resize);
 
         if (reduceMotion) {
+            markSeenOnce();
             window.setTimeout(function () {
                 finish(true);
             }, 3600);

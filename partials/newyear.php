@@ -11,7 +11,7 @@ $now = time();
 $utcYear = (int)gmdate('Y', $now);
 $newYear = (int)gmdate('n', $now) === 12 ? $utcYear + 1 : $utcYear;
 $start = (int)gmmktime(0, 0, 0, 1, 1, $newYear);
-$end = (int)gmmktime(0, 0, 0, 1, 6, $newYear);
+$end = (int)gmmktime(0, 0, 0, 1, 2, $newYear);
 
 $window = \Nomen\Src\Hooks::filter('newyear.window', ['start' => $start, 'end' => $end], $newYear);
 $start = (int)($window['start'] ?? $start);
@@ -21,7 +21,7 @@ $loggedIn = (bool)\Nomen\Src\Session::get('user_id');
 $cookie = 'Nomen2027NewYear';
 $seen = (string)($_COOKIE[$cookie] ?? '');
 
-// 动画看完后页面脚本带着这个头发一次同样的请求回来，日志只写一次
+// 动画显示后页面脚本带着这个头发一次同样的请求回来，日志只写一次
 if ($loggedIn && $seen !== '' && (string)($_SERVER['HTTP_X_NOMEN_NEWYEAR'] ?? '') === '1') {
     $userId = (int)\Nomen\Src\Session::get('user_id');
     $key = 'newyear:seen:' . $userId . ':' . $newYear;
